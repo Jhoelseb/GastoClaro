@@ -1,0 +1,12 @@
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/api", tags=["Sistema"])
+
+
+@router.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "application": "GastoClaro",
+        "version": "1.0.0",
+    }

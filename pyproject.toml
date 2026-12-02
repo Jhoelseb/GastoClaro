@@ -1,0 +1,78 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gastoclaro"
+version = "1.0.0"
+description = "Personal expense management system built with Clean Architecture."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.55.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+    "ruff==0.17.6",
+    "import-linter==2.17",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gastoclaro*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.importlinter]
+root_package = "gastoclaro"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Clean Architecture dependency direction"
+type = "layers"
+layers = [
+    "gastoclaro.infrastructure",
+    "gastoclaro.adapters",
+    "gastoclaro.application",
+    "gastoclaro.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core must not depend on external layers or frameworks"
+type = "forbidden"
+source_modules = [
+    "gastoclaro.domain",
+    "gastoclaro.application",
+]
+forbidden_modules = [
+    "gastoclaro.adapters",
+    "gastoclaro.infrastructure",
+    "fastapi",
+    "uvicorn",
+    "sqlite3",
+    "httpx",
+    "pytest",
+    "pydantic",
+]
